@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="app-build" content="dev">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
+  <title>Offline check · Misha's Number World</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <style>
+    :root { --ink: #2a2440; --muted: #6c6684; --ok: #1f8a4c; --warn: #b26a00; --bad: #c62f2f; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: max(env(safe-area-inset-top), 24px) max(env(safe-area-inset-right), 24px) 40px max(env(safe-area-inset-left), 24px);
+      font: 18px/1.45 ui-rounded, -apple-system, system-ui, sans-serif;
+      color: var(--ink);
+      background: #f3f6fb;
+      -webkit-text-size-adjust: 100%;
+    }
+    main { max-width: 860px; margin: 0 auto; }
+    h1 { font-size: 28px; margin: 0 0 4px; }
+    .lead { color: var(--muted); margin: 0 0 20px; }
+    .verdict { padding: 18px 20px; border-radius: 18px; font-size: 22px; font-weight: 800; margin-bottom: 18px; background: #fff; }
+    .verdict.ok { color: var(--ok); box-shadow: inset 0 0 0 3px var(--ok); }
+    .verdict.bad { color: var(--bad); box-shadow: inset 0 0 0 3px var(--bad); }
+    .verdict.warn { color: var(--warn); box-shadow: inset 0 0 0 3px var(--warn); }
+    ul { list-style: none; padding: 0; margin: 0 0 20px; background: #fff; border-radius: 18px; overflow: hidden; }
+    li { display: grid; grid-template-columns: 34px 1fr; gap: 4px 10px; padding: 14px 18px; border-top: 1px solid #edf0f5; }
+    li:first-child { border-top: 0; }
+    .icon { font-size: 22px; line-height: 1.2; }
+    .label { font-weight: 700; }
+    .detail { grid-column: 2; color: var(--muted); font-size: 16px; overflow-wrap: anywhere; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    button, a.button {
+      font: inherit; font-weight: 700; border: 0; cursor: pointer; text-decoration: none;
+      min-height: 56px; padding: 0 22px; border-radius: 999px; display: inline-flex; align-items: center;
+      background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(42, 36, 64, 0.12);
+    }
+    .primary { background: #ff9f0a; color: #fff; }
+    h2 { font-size: 18px; margin: 24px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  </style>
+  <script type="application/json" id="expected-assets">[]</script>
+  <script type="module" src="src/parent/check.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Offline check</h1>
+    <p class="lead">For parents. This page checks whether the game will work without internet on this iPad.</p>
+    <div class="verdict" id="verdict">Checking…</div>
+    <div class="actions">
+      <a class="button primary" href="./">Back to the game</a>
+      <button type="button" id="recheck">Check again</button>
+      <button type="button" id="speak">Test speech</button>
+      <button type="button" id="persist">Keep offline copy</button>
+    </div>
+    <ul id="results"></ul>
+    <h2>English voices on this iPad</h2>
+    <ul id="voices"><li><span class="icon">…</span><span class="label">Loading voices</span></li></ul>
+  </main>
+</body>
+</html>

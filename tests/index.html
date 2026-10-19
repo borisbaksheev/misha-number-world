@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Number World tests</title>
+  <link rel="stylesheet" href="../styles/app.css">
+  <style>
+    #results {
+      position: fixed; right: 12px; bottom: 12px; z-index: 100;
+      width: min(560px, calc(100% - 24px)); max-height: 45vh; overflow: auto;
+      margin: 0; padding: 12px 14px; border-radius: 14px;
+      background: rgba(20, 20, 24, 0.92); color: #e8e8ee;
+      font: 13px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap;
+      -webkit-user-select: text; user-select: text;
+    }
+    #results.pass { box-shadow: 0 0 0 4px #3dbb4f; }
+    #results.fail { box-shadow: 0 0 0 4px #ef4136; }
+  </style>
+  <script type="module" src="browser.js"></script>
+</head>
+<body>
+  <div id="app-host"></div>
+  <pre id="results">Running tests…</pre>
+</body>
+</html>

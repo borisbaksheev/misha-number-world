@@ -1,0 +1,12 @@
+{
+  "name": "mishas-number-world",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Private, calculator-first number world for Misha. No dependencies.",
+  "type": "module",
+  "scripts": {
+    "dev": "python3 tools/serve.py",
+    "test": "node tests/run.js",
+    "build": "node tests/run.js && python3 tools/build.py"
+  }
+}

@@ -1,0 +1,47 @@
+# Builds, tests and publishes the game to GitHub Pages.
+# Only the production build in dist/ is published, never the repository files.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # macOS has JavaScriptCore, Safari's engine, which runs the tests exactly
+    # as on the family Mac (`make build` = tests, build, re-test).
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Test and build
+        run: make build
+      - name: Check nothing private is in the site
+        run: python3 tools/audit_publish.py --dist dist
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

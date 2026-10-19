@@ -1,0 +1,13 @@
+#!/bin/sh
+# Git pre-push hook (install with `make hooks`): refuses to push anything that
+# fails tools/audit_publish.py, e.g. the private branches with local details.
+root="$(git rev-parse --show-toplevel)"
+zero=0000000000000000000000000000000000000000
+status=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue   # deleting a remote branch
+  echo "pre-push: auditing $local_ref → $remote_ref"
+  python3 "$root/tools/audit_publish.py" --ref "$local_sha" --history || status=1
+done
+[ "$status" -ne 0 ] && echo "pre-push: push blocked. Fix the problems above (or push only the 'publish' branch)."
+exit "$status"

@@ -1,0 +1,34 @@
+# Build output (recreate with `make build`)
+dist/
+
+# Dependencies, in case Node tooling is added later
+node_modules/
+
+# Caches and temporary files
+__pycache__/
+*.pyc
+.cache/
+*.tmp
+*.log
+*.swp
+*~
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local settings and secrets (never publish)
+.claude/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.zip
+
+# Local HTTPS certificates (private keys) and backup archives
+.local-https/
+backups/
