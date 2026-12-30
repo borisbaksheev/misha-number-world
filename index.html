@@ -18,6 +18,7 @@
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="stylesheet" href="styles/app.css">
+  <link rel="stylesheet" href="styles/click.css">
   <script type="module" src="src/main.js"></script>
 </head>
 <body>
@@ -30,6 +31,10 @@
         <button type="button" class="explore-toggle" id="explore-toggle" aria-expanded="false" aria-controls="explorer">
           <span class="explore-icon" id="explore-icon"></span>
           <span class="label">Big Numbers</span>
+        </button>
+        <button type="button" class="click-world-btn" id="click-world-open" aria-label="Click World">
+          <span class="click-world-shutter" aria-hidden="true"></span>
+          <span class="label">Clicks</span>
         </button>
         <div class="explorer" id="explorer" hidden>
           <button type="button" class="nav-btn" id="explore-prev" aria-label="Smaller"></button>

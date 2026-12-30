@@ -19,6 +19,24 @@ document.addEventListener('visibilitychange', () => {
 const display = document.querySelector('.display');
 if (display) onLongHold(/** @type {HTMLElement} */ (display), () => location.assign('./check.html'));
 
+// Click World is a separate screen, loaded in the background on its own: if it
+// ever failed to load, the calculator would not notice. It is ready before the
+// tap because iOS only allows sound that starts inside the tap itself.
+const clickButton = document.getElementById('click-world-open');
+if (clickButton) {
+  clickButton.hidden = true;
+  import('./click/clickWorld.js')
+    .then(({ createClickWorld }) => {
+      const world = createClickWorld({
+        app: /** @type {HTMLElement} */ (document.getElementById('app')),
+        onOpen: () => { if (store.getState().speaking) store.dispatch({ type: 'speak' }); },
+      });
+      clickButton.addEventListener('click', world.open);
+      clickButton.hidden = false;
+    })
+    .catch((error) => console.warn('Click World is not available', error));
+}
+
 // Offline support only in the production build (dev builds say "dev"), and
 // only where browsers allow service workers (HTTPS or localhost).
 const build = document.querySelector('meta[name="app-build"]')?.getAttribute('content');

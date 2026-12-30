@@ -36,7 +36,7 @@ If Node is installed later, `npm test` runs the same unit tests.
 
 The Mac must keep `make dev` running while Misha plays this way. Press Ctrl+C to stop it.
 
-**Offline, without the Mac:** follow **[docs/IPAD-OFFLINE.md](docs/IPAD-OFFLINE.md)**. `make https` installs the game on the iPad from this Mac over private HTTPS. Nothing is uploaded, and afterwards the game runs with no Mac and no internet. That guide also has the offline test checklist, what is known about speech offline, and a before-you-leave list. Publishing on **GitHub Pages** (a public link, no login) is prepared in **[docs/GITHUB-PAGES.md](docs/GITHUB-PAGES.md)** but **not pushed**; it needs your confirmation. A family-only alternative with a login is described in [docs/HOSTING.md](docs/HOSTING.md).
+**Offline, without the Mac:** follow **[docs/IPAD-OFFLINE.md](docs/IPAD-OFFLINE.md)**. `make https` installs the game on the iPad from this Mac over private HTTPS. Nothing is uploaded, and afterwards the game runs with no Mac and no internet. That guide also has the offline test checklist, what is known about speech offline, and a before-you-leave list. The game is published on **GitHub Pages** (a public link, no login): see **[docs/GITHUB-PAGES.md](docs/GITHUB-PAGES.md)**. Each update needs the parents' approval. A family-only alternative with a login is described in [docs/HOSTING.md](docs/HOSTING.md).
 
 **Parent check page:** in the installed app, press and hold the calculator's number display for 3 seconds. It shows whether the offline copy is complete and which English voices the iPad has. You can also open `check.html` in Safari.
 
@@ -47,6 +47,10 @@ The Mac must keep `make dev` running while Misha plays this way. Press Ctrl+C to
 - For a nicer voice, open iPad **Settings → Accessibility → Spoken Content → Voices → English** and download an *Enhanced* voice such as Samantha or Ava. The app prefers enhanced English voices when Safari offers them.
 - If the device can't speak, the button turns grey and tapping it shows a message. The name is always written on screen.
 
+## Click World
+
+The dark **Clicks** button next to "Big Numbers" opens a separate counting toy with three screens that share one number (0–999,999): **Burst Camera**, **Number Builders** and **Mechanical Counter**. Tap for one, hold for a run of 3, 5, 10, 15 or 20 clicks a second, and lift the finger to stop. Hold the round **0** for one second to go back to zero. The calculator icon returns to the calculator, which stays exactly as it was. Details, test results and the device checklist: **[docs/CLICK-WORLD.md](docs/CLICK-WORLD.md)**.
+
 ## How it works
 
 ```
@@ -55,6 +59,7 @@ src/format/     digit grouping, English short-scale names, powers of ten, place 
 src/explorer/   magnitude list (data) + explorer navigation (pure)
 src/visual/     block model (pure) → SVG renderer → animated character
 src/audio/      Web Speech "speaker", replaceable by recorded audio later
+src/click/      Click World: counting engine, click sounds, three modes (separate from the calculator)
 src/app/        store: state + the single place speech is triggered
 src/ui/         DOM wiring for keypad, display, info card, explorer
 tests/          unit tests (jsc/node/browser) and UI tests (browser)

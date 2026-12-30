@@ -6,7 +6,9 @@ import './unit/format.test.js';
 import './unit/app.test.js';
 import './unit/blocks.test.js';
 import './unit/sw.test.js';
+import './unit/click.test.js';
 import './dom/ui.test.js';
+import './dom/click.test.js';
 
 const out = document.getElementById('results');
 const lines = [];

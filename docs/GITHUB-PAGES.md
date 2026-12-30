@@ -1,6 +1,6 @@
 # Publishing on GitHub Pages
 
-> **Status: prepared, nothing pushed.** Publishing makes the game reachable by anyone who has the link. Push only after you have confirmed that is acceptable.
+> **Status: published.** The game is reachable by anyone who has the link. Push an update only after the parents have approved it.
 
 ## What becomes public
 
@@ -10,7 +10,7 @@
 | The repository files: code, tests, docs. GitHub's free plan needs a **public** repository for Pages | `.local-https/` (private key), `backups/`, `.claude/`, `dist/` (CI builds it fresh) |
 | Your GitHub user name (in the address) and its *noreply* commit email | Personal email, this Mac's name, its Wi-Fi address, folder paths. Checked by `tools/audit_publish.py` |
 
-Only branch **`publish`** is pushed. It is a clean snapshot with one commit and no private history. The game itself collects nothing: no accounts, no analytics, no requests to other sites.
+Only branch **`publish`** is pushed. It started from a clean snapshot and has no private history. The game itself collects nothing: no accounts, no analytics, no requests to other sites.
 
 ## One-time setup (you)
 

@@ -20,6 +20,13 @@ Family project: an iPad web game about numbers for a child named Misha. Never mo
 - Target iPad Safari 15+. Avoid newer syntax and APIs (for example regex lookbehind, `Array.prototype.at`, `:has()`).
 - Explorer magnitudes are data in `src/explorer/magnitudes.js`.
 
+## Click World (`src/click/`, `styles/click.css`)
+- A separate mode requested by the parents (2026-12-30). Its mechanical clicks are the one exception to "no sound effects": they play only while the child presses plus or minus, and only inside Click World. The calculator stays silent.
+- Every audible click is exactly one number change. `burst.js` owns this rule: clicks are scheduled on the audio clock, counted when they sound, and cancelled if they have not. Do not play sounds anywhere else (no previews, no celebration sounds).
+- The app always opens on the calculator. Click World loads by dynamic import, so a failure there cannot break the calculator. The AudioContext is created only inside the tap that opens it (iOS).
+- Any way of losing the touch must stop counting (`stopEverything` in `clickWorld.js`). DOM elements and cubes are pooled; a burst must not create new ones.
+- Number Builders must show the exact number (`sim.total()` equals the value). Characters are original designs; do not copy Numberblocks characters there.
+
 ## Offline and installation
 - **Never push, upload, deploy or publish without explicit approval from the parents.** GitHub Pages is prepared in docs/GITHUB-PAGES.md.
 - Only the `publish` branch may be pushed (as `main` on GitHub). `main`, `offline-pwa`, `github-pages` and tag `v0.1.0-prototype` contain local details of the family Mac: never push them. Run `make publish-check` before any push.
